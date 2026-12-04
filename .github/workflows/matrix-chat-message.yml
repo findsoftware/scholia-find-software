@@ -13,7 +13,7 @@ jobs:
       uses: fadenb/matrix-chat-message@v0.0.6
       with:
         homeserver: 'matrix.org'
-        token: mat_cCxzNEFDwU6r0duT95IejIhVsakPEm_0pZoPE # ${{ secrets.MATRIX_TOKEN }}
+        token: ${{ secrets.MATRIX_TOKEN }}
         channel: '!n8_c63gQIoLruHdzM6v3Dje5qAIiQpq3rtFbvcLMlJM' # '!GUiXMqCtxKlSZXLDdw:matrix.org'
         message: |
                  ${{ github.event.sender.login }} created a pull request for [${{ github.event.repository.name }}](${{ github.event.repository.html_url }}):\
