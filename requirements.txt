@@ -10,5 +10,5 @@ certifi>=2022.12.7
 feedparser
 Jinja2>=3.1.4
 urllib3>=2.5.0
-zipp>=3.19.1 # not directly required, pinned by Snyk to avoid a vulnerability
+zipp>=4.1.2 # not directly required, pinned by Snyk to avoid a vulnerability
 gunicorn
