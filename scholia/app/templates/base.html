@@ -105,8 +105,8 @@ askQuery2("{{ sparql_endpoint }}", "{{ panel }}", `# tool: scholia
 
 <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='jquery.dataTables.min.css') }}">
-<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/scholia.css') }}">
 <link rel='stylesheet' type='text/css' href="{{ url_for('static', filename='css/nightmode.css') }}">
+<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/find-software.css') }}">
 {% include "favicon.html" %}
 
 {% endblock %}
@@ -895,7 +895,7 @@ askQuery2("{{ sparql_endpoint }}", "{{ panel }}", `# tool: scholia
 {% block navbar %}
 <nav class="navbar navbar-expand-lg" style="max-width: 1200px;">
   <a class="navbar-brand" href="{{ url_for('app.index') }}"><img
-      src="{{ url_for('static', filename='images/find.software_wordmark.svg') }}" width="100px"
+      src="{{ url_for('static', filename='images/find.software_wordmark.svg') }}" width="140px"
       alt="find.software"></a>
   <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
     aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -1042,24 +1042,27 @@ askQuery2("{{ sparql_endpoint }}", "{{ panel }}", `# tool: scholia
   </div>
 </div>
 
-<div class="container footer">
-  <hr>
-  Data from <a href="https://www.wikidata.org">Wikidata</a> and
-  <a href="https://en.wikipedia.org">English Wikipedia</a>
-  |
-  Code from
-  <a href="https://github.com/WDscholia/scholia">GitHub repository</a>
-  |
-  Hosted on   <a href="https://toolforge.org/">Wikimedia Toolforge</a>,
-  a <a href="https://wikimediafoundation.org">Wikimedia Foundation</a> service
-  |
-  License for content: CC0 for data, CC-BY-SA for text and media
-  |
-  Report technical problems at Scholia's
-  <a href="https://github.com/WDscholia/scholia/issues">Issues</a> GitHub page.
-  |
-  Follow us on <a href="https://wikis.world/@wdscholia">Mastodon</a>.
-  <hr>
+<div class="footer">
+  <div class="container">
+    </br>
+      Data from <a href="https://www.wikidata.org">Wikidata</a> and
+      <a href="https://en.wikipedia.org">English Wikipedia</a>
+      |
+      Code from
+      <a href="https://github.com/WDscholia/scholia">GitHub repository</a>
+      |
+      Hosted on   <a href="https://toolforge.org/">Wikimedia Toolforge</a>,
+      a <a href="https://wikimediafoundation.org">Wikimedia Foundation</a> service
+      |
+      License for content: CC0 for data, CC-BY-SA for text and media
+      |
+      Report technical problems at Scholia's
+      <a href="https://github.com/WDscholia/scholia/issues">Issues</a> GitHub page.
+      |
+      Follow us on <a href="https://wikis.world/@wdscholia">Mastodon</a>.
+    </br>
+    </br>
+  </div>
 </div>
 {% endblock %}
 
