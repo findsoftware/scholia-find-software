@@ -1,12 +1,12 @@
 {% import 'sparql-helpers.sparql' as sparql_helpers -%}
-#description: Programming languages ranked by number of software items in Wikidata
-# TODO: add counts of supporting tools (^P3985) and works (^P921 / ^P4510)
+#description: Programming languages ranked by number of software items (P277) in Wikidata
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 SELECT ?software_count ?lang ?langLabel ?langUrl WHERE {
   {
     SELECT ?lang (COUNT(DISTINCT ?software) AS ?software_count) WHERE {
-      ?software wdt:P277 ?lang .
+      ?software wdt:P277 ?lang ;
+                wdt:P31/wdt:P279* wd:Q7397 .
       ?lang wdt:P31/wdt:P279* wd:Q9143 .
     }
     GROUP BY ?lang

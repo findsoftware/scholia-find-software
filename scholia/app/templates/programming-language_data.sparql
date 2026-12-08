@@ -1,16 +1,54 @@
 PREFIX target: <http://www.wikidata.org/entity/{{ q }}>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-# TODO: add Developers (P178), Inception (P571), Typing discipline (P7078),
-# Dialect of (P8131), License (P275), Repository (P1324)
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT DISTINCT ?description ?value ?valueUrl WHERE {
   {
-    SELECT (1 AS ?order) ("Paradigms" AS ?description) (GROUP_CONCAT(?value_; SEPARATOR=", ") AS ?value) (CONCAT("../topics/", GROUP_CONCAT(?q; SEPARATOR=",")) AS ?valueUrl) {
+    SELECT (1 AS ?order) ("Developers" AS ?description) (GROUP_CONCAT(?value_; SEPARATOR=", ") AS ?value) {
+      BIND (1 AS ?dummy)
+      target: wdt:P178 ?iri .
+      BIND (SUBSTR(STR(?iri),32) AS ?q)
+      OPTIONAL {
+        ?iri rdfs:label ?value_string .
+        FILTER (LANG(?value_string) = 'en')
+      }
+      BIND (COALESCE(?value_string, ?q) AS ?value_)
+    }
+    GROUP BY ?dummy
+  }
+  UNION {
+    BIND (2 AS ?order)
+    BIND ("Inception" AS ?description)
+    target: p:P571/psv:P571 ?inception_value .
+    ?inception_value wikibase:timePrecision ?time_precision ;
+                     wikibase:timeValue ?inception .
+    BIND (IF(?time_precision = 9, YEAR(?inception), xsd:date(?inception)) AS ?value)
+  }
+  UNION {
+    SELECT (3 AS ?order) ("Paradigms" AS ?description) (GROUP_CONCAT(?value_; SEPARATOR=", ") AS ?value) (CONCAT("../topics/", GROUP_CONCAT(?q; SEPARATOR=",")) AS ?valueUrl) {
       BIND (1 AS ?dummy)
       target: wdt:P3966 ?iri .
       BIND (SUBSTR(STR(?iri),32) AS ?q)
-      ?iri rdfs:label ?value_string .
-      FILTER (LANG(?value_string) = 'en')
+      OPTIONAL {
+        ?iri rdfs:label ?value_string .
+        FILTER (LANG(?value_string) = 'en')
+      }
+      BIND (COALESCE(?value_string, ?q) AS ?value_)
+    }
+    GROUP BY ?dummy
+  }
+  UNION {
+    SELECT (4 AS ?order) ("Typing discipline" AS ?description) (GROUP_CONCAT(?value_; SEPARATOR=", ") AS ?value) (CONCAT("../topics/", GROUP_CONCAT(?q; SEPARATOR=",")) AS ?valueUrl) {
+      BIND (1 AS ?dummy)
+      target: wdt:P7078 ?iri .
+      BIND (SUBSTR(STR(?iri),32) AS ?q)
+      OPTIONAL {
+        ?iri rdfs:label ?value_string .
+        FILTER (LANG(?value_string) = 'en')
+      }
       BIND (COALESCE(?value_string, ?q) AS ?value_)
     }
     GROUP BY ?dummy

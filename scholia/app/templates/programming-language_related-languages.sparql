@@ -1,20 +1,31 @@
 {% import 'sparql-helpers.sparql' as sparql_helpers -%}
 #description: Programming languages influenced by / influencing the language (P737)
-# TODO: consider optional 1-hop dialect (P8131) edges
 PREFIX target: <http://www.wikidata.org/entity/{{ q }}>
 #defaultView:Graph
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-SELECT ?lang1 ?lang1Label ?rgb ?lang2 ?lang2Label WHERE {
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+# Edges point from ?lang1 to ?lang2 and mean "?lang1 was influenced by ?lang2".
+# Statements are read via p:/ps: rather than wdt:, because wdt: only returns
+# preferred-rank values when one exists (e.g. Julia), hiding other influences.
+SELECT DISTINCT ?lang1 ?lang1Label ?rgb ?lang2 ?lang2Label WHERE {
   {
     # languages that influenced the target
+    target: p:P737 ?statement .
+    ?statement ps:P737 ?lang2 ;
+               wikibase:rank ?rank .
+    FILTER (?rank != wikibase:DeprecatedRank)
     BIND (target: AS ?lang1)
     BIND ("3080BB" AS ?rgb)
-    target: wdt:P737 ?lang2 .
   }
   UNION {
     # languages influenced by the target
-    ?lang1 wdt:P737 target: .
+    ?statement ps:P737 target: ;
+               wikibase:rank ?rank .
+    FILTER (?rank != wikibase:DeprecatedRank)
+    ?lang1 p:P737 ?statement .
     BIND (target: AS ?lang2)
   }
   {{ sparql_helpers.labels(["?lang1", "?lang2"], languages) }}
 }
+

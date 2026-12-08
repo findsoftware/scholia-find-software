@@ -1,11 +1,18 @@
 {% import 'sparql-helpers.sparql' as sparql_helpers -%}
-#description: Software and tools supporting the programming language
-# TODO: add description and P31 type, link to /software/ only for Q7397* items
+#description: Software and tools supporting the programming language (P3985)
 PREFIX target: <http://www.wikidata.org/entity/{{ q }}>
+PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-SELECT DISTINCT ?tool ?toolLabel ?toolUrl WHERE {
+SELECT DISTINCT ?tool ?toolLabel ?toolUrl ?toolDescription WHERE {
   ?tool wdt:P3985 target: .
-  BIND (CONCAT("/software/", SUBSTR(STR(?tool), 32)) AS ?toolUrl)
+  # Link to the software aspect only for software items. Other items fall
+  # back to the generic Scholia redirect.
+  OPTIONAL {
+    ?tool wdt:P31/wdt:P279* wd:Q7397 .
+    BIND (CONCAT("/software/", SUBSTR(STR(?tool), 32)) AS ?toolUrl)
+  }
   {{ sparql_helpers.labels(["?tool"], languages) }}
+  {{ sparql_helpers.descriptions(["?tool"], languages) }}
 }
+ORDER BY ?toolLabel
 LIMIT 500

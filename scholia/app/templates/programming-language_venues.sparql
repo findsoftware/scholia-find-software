@@ -6,8 +6,10 @@ PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 SELECT ?count ?short_name ?venue ?venueLabel (CONCAT("/venue/", SUBSTR(STR(?venue),32)) AS ?venueUrl) WHERE {
   {
     SELECT (COUNT(DISTINCT ?work) AS ?count) ?venue (SAMPLE(?short_name_) AS ?short_name) WHERE {
-      ?work wdt:P921 | wdt:P4510 target: .
-      ?work wdt:P1433 ?venue .
+      # Same selection as the works-about and works-using panels
+      ?work wdt:P921 | wdt:P4510 target: ;
+            wdt:P577 [] ;
+            wdt:P1433 ?venue .
       OPTIONAL {
         ?venue wdt:P1813 ?short_name_ .
       }
