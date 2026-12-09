@@ -23,7 +23,7 @@ jobs:
 
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: false
+      fail-fast: true
       # The doctests query the public SPARQL endpoint, which rate-limits
       # bursts of requests, so avoid running every version at once.
       max-parallel: 2
